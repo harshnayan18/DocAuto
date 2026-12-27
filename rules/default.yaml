@@ -1,0 +1,48 @@
+# DocAuto rules. Highest priority is checked first and the first match wins.
+# A file that matches no rule is left where it is.
+
+- name: File invoices
+  priority: 10
+  when:
+    extension: .pdf
+    name_contains: invoice
+  then:
+    rename: "Invoice_{date}"
+    move_to: "Finance/{year}"
+
+- name: College assignments
+  priority: 8
+  when:
+    extension: [.pdf, .docx]
+    name_contains: assignment
+  then:
+    move_to: "College/Assignments"
+
+- name: Screenshots by month
+  priority: 5
+  when:
+    name_starts_with: screenshot
+  then:
+    move_to: "Pictures/Screenshots/{year}-{month}"
+
+- name: Old installers
+  priority: 3
+  when:
+    extension: [.exe, .msi]
+    older_than_days: 30
+  then:
+    move_to: "Archive/Installers"
+
+- name: Documents
+  priority: 2
+  when:
+    extension: [.pdf, .docx, .txt]
+  then:
+    move_to: "Documents"
+
+- name: Images
+  priority: 2
+  when:
+    extension: [.jpg, .jpeg, .png]
+  then:
+    move_to: "Pictures"
