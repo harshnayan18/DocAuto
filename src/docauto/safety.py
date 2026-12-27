@@ -40,3 +40,17 @@ def unique_path(path: Path, reserved: set[Path] | None = None) -> Path:
         candidate = path.with_name(f"{path.stem}_{counter}{path.suffix}")
         counter += 1
     return candidate
+
+
+def clean_segment(name: str) -> str:
+    """Clean one folder name. '..' and '.' become '_', so paths cannot escape."""
+    return _ILLEGAL.sub("_", name).strip(" .") or "_"
+
+
+def is_inside(path: Path, folder: Path) -> bool:
+    """True if path is the folder itself or somewhere below it."""
+    try:
+        path.resolve().relative_to(folder.resolve())
+        return True
+    except ValueError:
+        return False

@@ -17,6 +17,7 @@ class PlannedMove:
     source: Path
     destination: Path
     category: str
+    rule: str = ""
 
 
 @dataclass
